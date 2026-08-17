@@ -1,0 +1,28 @@
+services:
+  ingest:
+    build: .
+    env_file: .env
+    volumes:
+      - ./data:/workspace/data
+    command: >
+      sh -c "python ingestion/ingest.py &&
+             python search/search.py --batch-size 16"
+    profiles: ["setup"]  # run explicitly once: docker compose --profile setup run ingest
+
+  app:
+    build: .
+    env_file: .env
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/workspace/data
+    command: streamlit run app/app.py --server.port=8501 --server.address=0.0.0.0
+
+  dashboard:
+    build: .
+    env_file: .env
+    ports:
+      - "8502:8502"
+    volumes:
+      - ./data:/workspace/data
+    command: streamlit run app/dashboard.py --server.port=8502 --server.address=0.0.0.0
