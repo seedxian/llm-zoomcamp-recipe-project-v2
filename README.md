@@ -293,7 +293,7 @@ docker compose up app dashboard             # starts both services
 
 | Purpose | Tool | Covered in course? |
 |---|---|---|
-| LLM | Groq (`llama-3.1-8b-instant`) | Yes |
+| LLM | Groq (`openai/gpt-oss-20b`) | Yes |
 | Text search | `minsearch` | Yes |
 | Vector embeddings | `fastembed` (ONNX) | Yes |
 | Ingestion | `dlt` + DuckDB | Yes |
